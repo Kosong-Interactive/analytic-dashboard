@@ -15,7 +15,7 @@ export function ObservationsTable({ view }: { view: GameDetailView }) {
   return (
     <Panel
       title="Source observations"
-      description={`Every stored snapshot from ${platformLabels[listing.store]} for this listing · last 30 days · UTC`}
+      description={`Every stored snapshot from ${platformLabels[listing.store]} for this listing · last 14 days · UTC`}
     >
       {observations.length === 0 ? (
         <EmptyState title="No observations stored">

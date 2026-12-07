@@ -194,3 +194,4 @@ export {
   type SteamGameListRow,
 } from "./queries/steam-games";
 export { loadSteamGameLabels, type SteamListingLabelRow } from "./queries/steam-labels";
+export { pruneAppSnapshots, pruneChartEntries, pruneResearchRuns } from "./repositories/retention";

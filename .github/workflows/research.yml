@@ -52,3 +52,12 @@ jobs:
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+
+      # Retention keeps the free-tier database small: research runs 3 days, observations 15 days.
+      # Runs even when research failed, so a failing day does not stop the cleanup.
+      - name: Prune old data
+        if: ${{ !cancelled() }}
+        timeout-minutes: 10
+        run: npm run prune --workspace @analytic-dashboard/collector
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
