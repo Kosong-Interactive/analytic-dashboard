@@ -29,7 +29,7 @@
     "build": "tsc -p tsconfig.build.json",
     "smoke:apple": "tsx src/apple/smoke.ts",
     "smoke:google-play": "tsx src/google-play/smoke.ts",
-    "test": "tsx --test src/apple/apple-search-collector.test.ts src/google-play/google-play-collector.test.ts src/steam/steam-collector.test.ts",
+    "test": "tsx --test src/apple/apple-search-collector.test.ts src/google-play/google-play-collector.test.ts src/steam/steam-collector.test.ts src/raw-metadata.test.ts",
     "typecheck": "tsc --noEmit",
     "smoke:steam": "tsx src/steam/smoke.ts"
   },

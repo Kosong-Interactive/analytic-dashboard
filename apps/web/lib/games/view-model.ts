@@ -9,7 +9,7 @@ import { detectPriceChanges, type PriceChange } from "../format/price";
 import type { ScoreComponentView } from "../overview/view-model";
 
 const DAY_MS = 86_400_000;
-export const HISTORY_DAYS = 30;
+export const HISTORY_DAYS = 14;
 
 export interface SeriesPoint {
   /** ISO timestamp, so the series can cross to a client chart component. */

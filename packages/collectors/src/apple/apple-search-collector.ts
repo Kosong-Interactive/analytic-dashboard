@@ -14,6 +14,7 @@ import {
   type NormalizedStoreApp,
   type StoreCollectorAdapter,
 } from "../contracts.js";
+import { slimAppleRawMetadata } from "../raw-metadata.js";
 import {
   appleChartFeedSchema,
   appleSearchResponseSchema,
@@ -254,7 +255,7 @@ function normalizeAppleGame(
     locale,
     ...normalizedMetadata,
     metadataHash,
-    rawMetadata: result,
+    rawMetadata: slimAppleRawMetadata(result),
     snapshot: {
       capturedAt,
       rating: result.averageUserRating ?? null,

@@ -41,9 +41,24 @@ evidence to Gemini, add the GitHub Actions repository variable `ENABLE_RESEARCH_
 The existing `GEMINI_API_KEY` secret is reused.
 
 Opportunity durability, acceleration, timeline, and material-change alerts are derived on read from
-the append-only daily research results. They do not have a separate command or table. A 30/90-day
-window stays visibly in `collecting` state until enough real history exists; do not backfill it with
+the append-only daily research results. They do not have a separate command or table. With 3-day research retention (see Retention), the 30/90-day
+windows stay in `collecting` state; a window stays that way until enough real history exists; do not backfill it with
 fabricated scores.
+
+## Retention
+
+The Supabase Free plan allows 500 MB, so `.github/workflows/research.yml` runs `npm run prune`
+after research every day. It keeps research runs for 3 days (the newest run per storefront and any
+run with a team decision or brief are always kept) and app snapshots and chart entries for 15
+days (plus the snapshot in force at the cutoff). Listings store only the raw fields that are read
+(`genres` for Apple, `genreId` for Google Play), not the full provider payload.
+
+```bash
+npm run prune --workspace @analytic-dashboard/collector -- --dry-run
+```
+
+`DELETE` does not shrink files on Supabase. After a large cleanup run `VACUUM FULL` on the big
+tables from the SQL editor, with collection paused.
 
 ## Database
 
