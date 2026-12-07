@@ -128,9 +128,9 @@ describe("retention", { skip: connection === null }, () => {
       const remaining = await tx.select({ hash: researchRuns.inputHash }).from(researchRuns);
       assert.deepEqual(remaining.map((row) => row.hash).sort(), ["h2", "h4"]);
 
-      // The newest run is kept even when it is older than the cutoff.
-      assert.equal(await pruneResearchRuns(tx, { cutoff: at(28) }), 1);
+      // The newest run and the run with a decision are kept even when older than the cutoff.
       assert.equal(await pruneResearchRuns(tx, { cutoff: at(28) }), 0);
+      assert.equal((await tx.select({ id: researchRuns.id }).from(researchRuns)).length, 2);
     });
   });
 

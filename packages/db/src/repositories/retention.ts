@@ -38,7 +38,7 @@ export async function pruneResearchRuns(db: DatabaseExecutor, input: { cutoff: D
           select r.id
           from research_runs r
           where r.as_of < ${cutoff}::timestamptz
-            and not exists (
+            and exists (
               select 1 from research_runs newer
               where newer.store = r.store
                 and newer.country = r.country
