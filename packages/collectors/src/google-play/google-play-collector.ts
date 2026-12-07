@@ -15,6 +15,7 @@ import {
   type NormalizedStoreApp,
   type StoreCollectorAdapter,
 } from "../contracts.js";
+import { slimGooglePlayRawMetadata } from "../raw-metadata.js";
 
 const searchInputSchema = z.object({
   term: z.string().trim().min(1).max(200),
@@ -348,7 +349,7 @@ function normalizeGame(
     locale,
     ...metadata,
     metadataHash,
-    rawMetadata: result,
+    rawMetadata: slimGooglePlayRawMetadata(result),
     snapshot: {
       capturedAt,
       rating: result.score ?? null,
